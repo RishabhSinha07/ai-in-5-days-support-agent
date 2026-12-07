@@ -1,0 +1,54 @@
+# Environment & Secrets (NEVER commit real credentials or project IDs)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*service_account*.json
+
+# Terraform state & variable files (may contain project IDs or secrets)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!infra/terraform/terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases, logs & trace outputs
+*.db
+*.sqlite
+*.sqlite3
+data/runtime/
+logs/
+traces/
+
+# ADK local runtime artifacts
+.adk/
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
