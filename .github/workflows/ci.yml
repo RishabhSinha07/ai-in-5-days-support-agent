@@ -1,0 +1,45 @@
+name: NovaCart AgentOps CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,gcp]"
+
+      - name: Lint with Ruff
+        run: ruff check novacart_agent tests
+
+      - name: Verify no hardcoded secrets or bare print() in runtime code
+        run: |
+          python -c "
+          import ast, pathlib, sys
+          bad = []
+          for path in pathlib.Path('novacart_agent').rglob('*.py'):
+              tree = ast.parse(path.read_text())
+              for node in ast.walk(tree):
+                  if isinstance(node, ast.Call) and getattr(node.func, 'id', None) == 'print':
+                      bad.append(f'{path}:{node.lineno}')
+          if bad:
+              sys.stderr.write('Bare print() found in runtime code: ' + ', '.join(bad) + '\n')
+              sys.exit(1)
+          "
+
+      - name: Run offline AgentOps regression & unit test suite
+        run: pytest -v

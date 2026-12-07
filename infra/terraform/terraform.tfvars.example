@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars for cloud deployments. NEVER commit terraform.tfvars!
+project_id                = "your-gcp-project-id"
+region                    = "us-central1"
+environment               = "sandbox"
+service_name              = "novacart-support-agent"
+container_image           = "us-central1-docker.pkg.dev/your-gcp-project-id/novacart-agent/novacart-support-agent:latest"
+hitl_refund_threshold_usd = 100.0
+vertex_search_datastore   = ""
